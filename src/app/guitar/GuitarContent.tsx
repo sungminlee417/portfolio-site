@@ -3,20 +3,21 @@
 import { useEffect, useRef, useState } from 'react'
 import PageShell from '@/components/PageShell'
 import TabShop from '@/components/TabShop'
-import type { GuitarTab, PricingPlan, FaqItem } from '@/lib/sanity/types'
+import type { GuitarTab, PricingPlan, FaqItem, SiteSettings } from '@/lib/sanity/types'
 
 interface Props {
   tabs: GuitarTab[]
   pricingPlans: PricingPlan[]
   faqItems: FaqItem[]
+  settings: SiteSettings
 }
 
-const CONTACT_EMAIL = 'sungminleeguitar@gmail.com'
+const CONTACT_EMAIL = 'sungminlee417@gmail.com'
 
 const socialIconClass =
   'w-5 h-5 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] transition-colors'
 
-export default function GuitarContent({ tabs, pricingPlans, faqItems }: Props) {
+export default function GuitarContent({ tabs, pricingPlans, faqItems, settings }: Props) {
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({})
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -40,6 +41,7 @@ export default function GuitarContent({ tabs, pricingPlans, faqItems }: Props) {
   return (
     <PageShell
       variant="guitar"
+      settings={settings}
       navActions={
         <a
           href="#tab-shop"
@@ -94,7 +96,7 @@ export default function GuitarContent({ tabs, pricingPlans, faqItems }: Props) {
               </svg>
             </a>
             <a
-              href="https://www.tiktok.com/@sungminleeguitar"
+              href="https://www.tiktok.com/@sungminleeguitars"
               target="_blank"
               rel="noopener noreferrer"
               className={socialIconClass}

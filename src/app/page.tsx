@@ -8,7 +8,7 @@ import ThemeToggle from "@/components/ThemeToggle";
 const stats = [
   { value: "3+", label: "Years in software" },
   { value: "15+", label: "Years playing guitar" },
-  { value: "BM · MM", label: "Classical guitar" },
+  { value: "NASM", label: "Certified trainer (in progress)" },
 ];
 
 export default function Home() {
@@ -40,6 +40,12 @@ export default function Home() {
               >
                 Guitar
               </Link>
+              <Link
+                href="/fitness"
+                className="px-3 py-1.5 rounded-full text-sm font-medium text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--foreground))] hover:bg-[hsl(var(--secondary))] transition-colors"
+              >
+                Fitness
+              </Link>
               <div className="ml-1">
                 <ThemeToggle />
               </div>
@@ -68,13 +74,15 @@ export default function Home() {
             >
               <p className="section-subtitle mb-6">Sungmin Lee</p>
               <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight leading-[1.1] mb-6">
-                Software engineer
+                Software engineer,
                 <br />
-                <span className="text-[hsl(var(--primary))]">&</span> guitarist
+                <span className="text-[hsl(var(--primary))]">guitarist</span>
+                <br />
+                <span className="text-[hsl(var(--muted-foreground))]">&</span> fitness coach
               </h1>
               <p className="text-lg text-[hsl(var(--muted-foreground))] leading-relaxed max-w-lg mb-10">
-                I build web applications and teach classical & fingerstyle
-                guitar. This is where both worlds live.
+                I build web apps, teach classical & fingerstyle guitar, and help
+                people move better. Three passions — one site.
               </p>
 
               <div className="flex flex-wrap gap-4">
@@ -145,11 +153,11 @@ export default function Home() {
           >
             <p className="section-subtitle mb-3">What I Do</p>
             <h2 className="text-3xl md:text-4xl font-bold">
-              Two paths, one site.
+              Three paths, one site.
             </h2>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
+          <div className="grid md:grid-cols-3 gap-8">
             {/* Software Card */}
             <Link
               href="/software"
@@ -230,6 +238,50 @@ export default function Home() {
 
                   <span className="text-sm font-semibold text-[hsl(var(--primary))] inline-flex items-center gap-2 group-hover:gap-3 transition-all">
                     Explore Guitar
+                    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </Link>
+
+            {/* Fitness Card */}
+            <Link
+              href="/fitness"
+              className={`group transition-all duration-700 ${
+                isVisible
+                  ? "opacity-100 translate-y-0"
+                  : "opacity-0 translate-y-8"
+              }`}
+              style={{ transitionDelay: "800ms" }}
+            >
+              <div className="card p-8 h-full relative overflow-hidden">
+                <div className="absolute -right-16 -top-16 w-48 h-48 rounded-full bg-[hsl(var(--primary))]/5 group-hover:bg-[hsl(var(--primary))]/10 transition-colors duration-500" />
+                <div className="relative">
+                  <div className="w-12 h-12 rounded-xl bg-[hsl(var(--secondary))] flex items-center justify-center mb-6 group-hover:bg-[hsl(var(--primary))] group-hover:text-white transition-colors duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M4.5 12.75l6 6 9-13.5" />
+                    </svg>
+                  </div>
+
+                  <h3 className="text-xl font-bold mb-2 group-hover:text-[hsl(var(--primary))] transition-colors">
+                    Fitness
+                  </h3>
+
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    {["Training", "Nutrition", "NASM", "Online"].map((t) => (
+                      <span key={t} className="badge">{t}</span>
+                    ))}
+                  </div>
+
+                  <p className="text-[hsl(var(--muted-foreground))] text-sm leading-relaxed mb-6">
+                    NASM-certified personal trainer (in progress). Strength, mobility,
+                    and sustainable habits.
+                  </p>
+
+                  <span className="text-sm font-semibold text-[hsl(var(--primary))] inline-flex items-center gap-2 group-hover:gap-3 transition-all">
+                    Explore Fitness
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
                     </svg>

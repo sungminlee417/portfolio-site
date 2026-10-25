@@ -7,6 +7,7 @@ import type {
   SkillCategory,
   PricingPlan,
   FaqItem,
+  SiteSettings,
 } from './types'
 
 const revalidate = { next: { revalidate: 60 } }
@@ -79,4 +80,41 @@ export async function getFaqItems(category: 'guitar' | 'software'): Promise<FaqI
     }`,
     { category },
   )
+}
+
+const DEFAULT_SETTINGS: SiteSettings = {
+  contactEmail: 'sungminlee417@gmail.com',
+  guitar: {
+    youtube: 'https://www.youtube.com/@sungminleeguitars',
+    instagram: 'https://www.instagram.com/sungminleeguitars',
+    tiktok: 'https://www.tiktok.com/@sungminleeguitars',
+  },
+  fitness: {
+    youtube: 'https://www.youtube.com/@its.sungminlee',
+    instagram: 'https://www.instagram.com/its.sungminlee',
+    tiktok: 'https://www.tiktok.com/@its.sungminlee',
+  },
+  software: {
+    github: 'https://github.com/sungminlee417',
+    linkedin: 'https://www.linkedin.com/in/sungmin-lee-288801214/',
+  },
+}
+
+export async function getSiteSettings(): Promise<SiteSettings> {
+  if (!isSanityConfigured) return DEFAULT_SETTINGS
+  try {
+    const result = await client.fetch<SiteSettings | null>(
+      `*[_type == "siteSettings"][0] {
+        contactEmail,
+        guitar { youtube, instagram, tiktok },
+        fitness { youtube, instagram, tiktok },
+        software { github, linkedin }
+      }`,
+      {},
+      revalidate,
+    )
+    return result ?? DEFAULT_SETTINGS
+  } catch {
+    return DEFAULT_SETTINGS
+  }
 }

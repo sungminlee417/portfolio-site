@@ -4,7 +4,7 @@ import Skills from '@/components/Skills'
 import Projects from '@/components/Projects'
 import ClientWork from '@/components/ClientWork'
 import Contact from '@/components/Contact'
-import { getSoftwareProjects, getClientProjects, getSkillCategories } from '@/lib/sanity/queries'
+import { getSoftwareProjects, getClientProjects, getSkillCategories, getSiteSettings } from '@/lib/sanity/queries'
 
 export const metadata = {
   title: 'Software Engineering — Sungmin Lee',
@@ -13,14 +13,15 @@ export const metadata = {
 }
 
 export default async function SoftwarePage() {
-  const [softwareProjects, clientProjects, skillCategories] = await Promise.all([
+  const [softwareProjects, clientProjects, skillCategories, settings] = await Promise.all([
     getSoftwareProjects(),
     getClientProjects(),
     getSkillCategories(),
+    getSiteSettings(),
   ])
 
   return (
-    <PageShell>
+    <PageShell settings={settings}>
       <section className="pt-16 pb-8 px-6 md:px-12 lg:px-20">
         <div className="max-w-4xl mx-auto">
           <p className="section-subtitle mb-3">Software Engineering</p>

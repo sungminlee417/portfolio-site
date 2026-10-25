@@ -1,4 +1,4 @@
-import { getGuitarTabs, getPricingPlans, getFaqItems } from '@/lib/sanity/queries'
+import { getGuitarTabs, getPricingPlans, getFaqItems, getSiteSettings } from '@/lib/sanity/queries'
 import GuitarContent from './GuitarContent'
 
 export const metadata = {
@@ -8,11 +8,12 @@ export const metadata = {
 }
 
 export default async function GuitarPage() {
-  const [tabs, pricingPlans, faqItems] = await Promise.all([
+  const [tabs, pricingPlans, faqItems, settings] = await Promise.all([
     getGuitarTabs(),
     getPricingPlans(),
     getFaqItems('guitar'),
+    getSiteSettings(),
   ])
 
-  return <GuitarContent tabs={tabs} pricingPlans={pricingPlans} faqItems={faqItems} />
+  return <GuitarContent tabs={tabs} pricingPlans={pricingPlans} faqItems={faqItems} settings={settings} />
 }

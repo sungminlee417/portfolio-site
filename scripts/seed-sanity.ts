@@ -284,6 +284,31 @@ const faqItems = [
 ]
 
 // ---------------------------------------------------------------------------
+// Site Settings
+// ---------------------------------------------------------------------------
+const siteSettings = [
+  {
+    _id: 'siteSettings-singleton',
+    _type: 'siteSettings',
+    contactEmail: 'sungminlee417@gmail.com',
+    guitar: {
+      youtube: 'https://www.youtube.com/@sungminleeguitars',
+      instagram: 'https://www.instagram.com/sungminleeguitars',
+      tiktok: 'https://www.tiktok.com/@sungminleeguitars',
+    },
+    fitness: {
+      youtube: 'https://www.youtube.com/@its.sungminlee',
+      instagram: 'https://www.instagram.com/its.sungminlee',
+      tiktok: 'https://www.tiktok.com/@its.sungminlee',
+    },
+    software: {
+      github: 'https://github.com/sungminlee417',
+      linkedin: 'https://www.linkedin.com/in/sungmin-lee-288801214/',
+    },
+  },
+]
+
+// ---------------------------------------------------------------------------
 // Seed runner
 // ---------------------------------------------------------------------------
 async function seedCollection<T extends { _id: string; _type: string }>(
@@ -314,6 +339,7 @@ async function main() {
   console.log(`Project: ${process.env.NEXT_PUBLIC_SANITY_PROJECT_ID}`)
   console.log(`Dataset: ${process.env.NEXT_PUBLIC_SANITY_DATASET ?? 'production'}`)
 
+  await seedCollection('Site Settings', siteSettings)
   await seedCollection('Guitar Tabs', guitarTabs)
   await seedCollection('Software Projects', softwareProjects)
   await seedCollection('Client Projects', clientProjects)

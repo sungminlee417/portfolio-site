@@ -60,6 +60,13 @@ export interface PricingPlan {
   order: number
 }
 
+export interface SiteSettings {
+  contactEmail: string
+  guitar: { youtube?: string; instagram?: string; tiktok?: string }
+  fitness: { youtube?: string; instagram?: string; tiktok?: string }
+  software: { github?: string; linkedin?: string }
+}
+
 export interface FaqItem {
   _id: string
   question: string
