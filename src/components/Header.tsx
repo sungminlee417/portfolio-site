@@ -8,7 +8,7 @@ export default function Header() {
         Sungmin Lee
       </h1>
       <p className="text-xl text-white/80 italic">
-        NASM Certified Personal Trainer & Classical Guitarist
+        Software Engineer & Classical Guitarist
       </p>
     </header>
   );

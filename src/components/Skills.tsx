@@ -1,10 +1,22 @@
+import Image from "next/image";
+
 const skills = [
-  { name: "Weight Training & Form", icon: "fa-solid fa-dumbbell" },
-  { name: "Training Program Design", icon: "fa-solid fa-clipboard-list" },
-  { name: "Progress Check-ins", icon: "fa-solid fa-chart-line" },
-  { name: "Nutrition Guidance", icon: "fa-solid fa-apple-whole" },
-  { name: "Classical Guitar Performance", icon: "fa-solid fa-guitar" },
-  { name: "Guitar Instruction", icon: "fa-solid fa-graduation-cap" },
+  { name: "JavaScript", icon: "/javascript.png" },
+  { name: "TypeScript", icon: "/typescript.svg.png" },
+  { name: "React", icon: "/react.svg.png" },
+  { name: "Next.js", icon: "/nextjs.svg" },
+  { name: "Redux", icon: "/redux.svg" },
+  { name: "Node.js", icon: "/nodejs.svg.png" },
+  { name: "Express", icon: "/express.png" },
+  { name: "Python", icon: "/python.svg.png" },
+  { name: "Django", icon: "/django.svg.png" },
+  { name: "Flask", icon: "/flask.png" },
+  { name: "PostgreSQL", icon: "/postgresql.png" },
+  { name: "SQLite3", icon: "/sqlite3.svg.png" },
+  { name: "Supabase", icon: "/supabase.png" },
+  { name: "Tailwind CSS", icon: "/tailwind.svg.png" },
+  { name: "AWS", icon: "/aws.png" },
+  { name: "Docker", icon: "/docker.svg" },
 ];
 
 export default function Skills() {
@@ -12,19 +24,25 @@ export default function Skills() {
     <section id="skills" className="main mb-12">
       <header className="mb-6 text-center">
         <h2 className="text-4xl font-bold text-white">Skills</h2>
-        <p className="text-gray-300 mt-2">Coaching, training, and music</p>
+        <p className="text-gray-300 mt-2">Technologies I work with regularly</p>
       </header>
 
-      <div className="flex flex-wrap justify-center gap-8">
+      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
         {skills.map((skill) => (
           <div
             key={skill.name}
-            className="flex flex-col items-center gap-3 w-36 text-center"
+            className="flex flex-col items-center bg-white/10 rounded-lg p-4 shadow-md hover:bg-white/20 transition"
           >
-            <span className="flex items-center justify-center w-20 h-20 rounded-full bg-yellow-400/20 drop-shadow-lg">
-              <i className={`${skill.icon} text-yellow-400 text-4xl`}></i>
+            <Image
+              src={skill.icon}
+              alt={skill.name}
+              width={48}
+              height={48}
+              className="w-12 h-12 mb-3 object-contain"
+            />
+            <span className="text-gray-200 text-lg font-semibold">
+              {skill.name}
             </span>
-            <p className="text-gray-200 font-semibold">{skill.name}</p>
           </div>
         ))}
       </div>

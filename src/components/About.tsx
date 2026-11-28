@@ -11,41 +11,51 @@ export default function About() {
           </header>
 
           <p className="mb-4">
-            I&apos;m a NASM Certified Personal Trainer based in Austin, Texas,
-            and a competitive natural bodybuilder. I earned my NASM CPT
-            certification in November 2026, the same month I placed 5th in
-            the Novice class for Men&apos;s Physique at the NPC Texas State
-            Naturals, after a full prep with a coach.
+            I&apos;m a fullstack software engineer with over three years of
+            experience building scalable, user-friendly web applications. I
+            specialize in React, Next.js, Node, and TypeScript, and enjoy
+            working across the entire stack — from crafting intuitive frontends
+            to building robust serverless APIs on AWS and Azure.
           </p>
 
           <p className="mb-4">
-            Before training, I spent years as a classical guitarist. I hold a
-            Bachelor&apos;s from the Eastman School of Music and a
-            Master&apos;s from the San Francisco Conservatory of Music, and
-            I&apos;ve won prizes in several guitar competitions. I still
-            teach guitar one-on-one and perform.
+            Before diving into software development, I pursued a deep passion
+            for music as a classical guitarist. I hold both a Bachelor&apos;s
+            and a Master&apos;s degree in Classical Guitar Performance and have
+            been honored with several awards and certifications along the way.
           </p>
 
           <p className="mb-4">
-            Teaching is the thread through both. I taught music one-on-one
-            for seven years, which is where the habit of breaking things
-            down, watching the details, and changing the plan when a student
-            stalls comes from. I bring the same approach to coaching in the
-            gym.
+            My background in music fuels my attention to detail and creativity,
+            which I bring into every project. Over the years, I’ve honed my
+            skills with technologies like React/Redux, Express, Flask,
+            Sequelize, and SQLAlchemy, always eager to learn and solve
+            challenging problems.
           </p>
 
           <p className="mb-4">
-            I came to training from software engineering, where I built web
-            applications for startups and enterprise clients. I still build
-            websites on the side, mostly for luthiers and guitarists.
+            I&apos;ve worked in fast-paced startup environments where I led
+            architecture discussions, developed modular UI components, and built
+            secure, scalable backend services. I thrive collaborating with
+            cross-functional teams and delivering polished products that users
+            love.
           </p>
+
+          <a
+            href="https://sungmin-portfolio-site.s3.us-west-1.amazonaws.com/Lee_Sungmin_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-block px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg shadow-md hover:bg-yellow-500 transition"
+          >
+            Download Resume
+          </a>
         </div>
         <div className="flex-1 max-w-sm">
           <Image
-            src="/stage-texas-state-naturals.jpg"
-            alt="Sungmin Lee on stage at the NPC Texas State Naturals"
+            src="/about.png"
+            alt="Sungmin Lee"
             width={400}
-            height={600}
+            height={500}
             className="rounded-xl shadow-lg object-cover w-full"
             priority
           />

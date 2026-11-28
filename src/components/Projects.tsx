@@ -10,7 +10,7 @@ export default function Projects() {
     {
       name: "Portfolio Site",
       description:
-        "This very site – built with Next.js to showcase training and music work.",
+        "This very site – built with Next.js to showcase software and music work.",
       stack: ["Next.js", "Tailwind", "TypeScript"],
     },
   ];
