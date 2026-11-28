@@ -123,8 +123,9 @@ export default function FitnessContent({ settings }: Props) {
               <span className="text-[hsl(var(--primary))]">Live stronger.</span>
             </h1>
             <p className="text-lg text-[hsl(var(--muted-foreground))] leading-relaxed max-w-2xl mb-8">
-              NASM-certified personal trainer (in progress). I help people build sustainable
-              strength, improve movement quality, and develop habits that actually stick.
+              NASM Certified Personal Trainer and competitive natural bodybuilder. I help
+              people build sustainable strength, improve movement quality, and develop
+              habits that actually stick.
             </p>
 
             <div className="flex flex-wrap items-center gap-4">

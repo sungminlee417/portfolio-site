@@ -4,7 +4,7 @@ import FitnessContent from './FitnessContent'
 export const metadata = {
   title: 'Fitness — Sungmin Lee',
   description:
-    'NASM-certified personal trainer (in progress). Strength, mobility, and sustainable habits with Sungmin Lee.',
+    'NASM Certified Personal Trainer and competitive natural bodybuilder. Strength, physique, and sustainable habits with Sungmin Lee.',
 }
 
 export default async function FitnessPage() {

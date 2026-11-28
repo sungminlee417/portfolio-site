@@ -6,9 +6,9 @@ import ScrollProgress from "@/components/ScrollProgress";
 const GA_ID = "G-Q622MW6BRD";
 
 export const metadata = {
-  title: "Sungmin Lee — Software Engineer & Guitar Instructor",
+  title: "Sungmin Lee — NASM Certified Personal Trainer & Classical Guitarist",
   description:
-    "Sungmin Lee — Fullstack software engineer and classical & fingerstyle guitar instructor. Explore my work, book a lesson, or browse the tab shop.",
+    "Sungmin Lee — NASM Certified Personal Trainer, competitive natural bodybuilder, and classical & fingerstyle guitar instructor. Explore fitness coaching, book a guitar lesson, or browse the tab shop.",
 };
 
 export default function RootLayout({
