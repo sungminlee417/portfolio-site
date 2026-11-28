@@ -1,10 +1,10 @@
 const skills = [
-  "Weight Training & Form",
-  "Training Program Design",
-  "Progress Check-ins",
-  "Nutrition Guidance",
-  "Classical Guitar Performance",
-  "Guitar Instruction",
+  { name: "Weight Training & Form", icon: "fa-solid fa-dumbbell" },
+  { name: "Training Program Design", icon: "fa-solid fa-clipboard-list" },
+  { name: "Progress Check-ins", icon: "fa-solid fa-chart-line" },
+  { name: "Nutrition Guidance", icon: "fa-solid fa-apple-whole" },
+  { name: "Classical Guitar Performance", icon: "fa-solid fa-guitar" },
+  { name: "Guitar Instruction", icon: "fa-solid fa-graduation-cap" },
 ];
 
 export default function Skills() {
@@ -15,14 +15,17 @@ export default function Skills() {
         <p className="text-gray-300 mt-2">Coaching, training, and music</p>
       </header>
 
-      <div className="flex flex-wrap justify-center gap-4">
+      <div className="flex flex-wrap justify-center gap-8">
         {skills.map((skill) => (
-          <span
-            key={skill}
-            className="bg-white/10 rounded-full px-5 py-2 text-gray-200 text-lg font-semibold shadow-md hover:bg-white/20 transition"
+          <div
+            key={skill.name}
+            className="flex flex-col items-center gap-3 w-36 text-center"
           >
-            {skill}
-          </span>
+            <span className="flex items-center justify-center w-20 h-20 rounded-full bg-yellow-400/20 drop-shadow-lg">
+              <i className={`${skill.icon} text-yellow-400 text-4xl`}></i>
+            </span>
+            <p className="text-gray-200 font-semibold">{skill.name}</p>
+          </div>
         ))}
       </div>
     </section>
