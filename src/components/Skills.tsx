@@ -2,10 +2,64 @@
 
 import Image from 'next/image'
 import { useEffect, useRef, useState } from 'react'
-import type { SkillCategory } from '@/lib/sanity/types'
+import type { Skill, SkillCategory } from '@/lib/sanity/types'
 
 interface Props {
   skillCategories: SkillCategory[]
+}
+
+// Brand icons whose Simple Icons color is near-black. They get a white
+// variant in dark mode so they stay visible on the dark card.
+const DARK_ICONS = new Set(['nextjs', 'express', 'aws', 'django', 'sqlite3', 'sanity'])
+
+function iconBase(icon: string) {
+  return icon.replace(/\.[^.]+$/, '').replace(/\.svg$/, '')
+}
+
+function SkillIcon({ skill }: { skill: Skill }) {
+  const base = iconBase(skill.icon)
+  const [failed, setFailed] = useState(false)
+
+  if (failed) {
+    return (
+      <div className="relative w-8 h-8">
+        <Image src={`/${skill.icon}`} alt={skill.name} fill className="object-contain" />
+      </div>
+    )
+  }
+
+  if (DARK_ICONS.has(base)) {
+    return (
+      <div className="relative w-8 h-8">
+        <Image
+          src={`/icons/${base}.svg`}
+          alt={skill.name}
+          fill
+          className="object-contain dark:hidden"
+          onError={() => setFailed(true)}
+        />
+        <Image
+          src={`/icons/${base}-white.svg`}
+          alt={skill.name}
+          fill
+          className="object-contain hidden dark:block"
+          onError={() => setFailed(true)}
+        />
+      </div>
+    )
+  }
+
+  return (
+    <div className="relative w-8 h-8">
+      <Image
+        src={`/icons/${base}.svg`}
+        alt={skill.name}
+        fill
+        className="object-contain"
+        onError={() => setFailed(true)}
+      />
+    </div>
+  )
 }
 
 export default function Skills({ skillCategories }: Props) {
@@ -45,14 +99,7 @@ export default function Skills({ skillCategories }: Props) {
                     key={skill._id}
                     className="card flex flex-col items-center gap-2 p-4 !rounded-xl hover:!shadow-md"
                   >
-                    <div className="relative w-8 h-8">
-                      <Image
-                        src={`/${skill.icon}`}
-                        alt={skill.name}
-                        fill
-                        className="object-contain"
-                      />
-                    </div>
+                    <SkillIcon skill={skill} />
                     <span className="text-xs font-medium text-[hsl(var(--muted-foreground))]">
                       {skill.name}
                     </span>
