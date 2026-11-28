@@ -3,7 +3,7 @@ import "./globals.css";
 export const metadata = {
   title: "Sungmin Lee",
   description:
-    "Portfolio of Sungmin Lee – Software Engineer and Classical Guitarist",
+    "Portfolio of Sungmin Lee – NASM Certified Personal Trainer and Classical Guitarist",
 };
 
 export default function RootLayout({

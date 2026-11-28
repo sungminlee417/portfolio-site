@@ -1,22 +1,10 @@
-import Image from "next/image";
-
 const skills = [
-  { name: "JavaScript", icon: "/javascript.png" },
-  { name: "TypeScript", icon: "/typescript.svg.png" },
-  { name: "React", icon: "/react.svg.png" },
-  { name: "Next.js", icon: "/nextjs.svg" },
-  { name: "Redux", icon: "/redux.svg" },
-  { name: "Node.js", icon: "/nodejs.svg.png" },
-  { name: "Express", icon: "/express.png" },
-  { name: "Python", icon: "/python.svg.png" },
-  { name: "Django", icon: "/django.svg.png" },
-  { name: "Flask", icon: "/flask.png" },
-  { name: "PostgreSQL", icon: "/postgresql.png" },
-  { name: "SQLite3", icon: "/sqlite3.svg.png" },
-  { name: "Supabase", icon: "/supabase.png" },
-  { name: "Tailwind CSS", icon: "/tailwind.svg.png" },
-  { name: "AWS", icon: "/aws.png" },
-  { name: "Docker", icon: "/docker.svg" },
+  "Weight Training & Form",
+  "Training Program Design",
+  "Progress Check-ins",
+  "Nutrition Guidance",
+  "Classical Guitar Performance",
+  "Guitar Instruction",
 ];
 
 export default function Skills() {
@@ -24,26 +12,17 @@ export default function Skills() {
     <section id="skills" className="main mb-12">
       <header className="mb-6 text-center">
         <h2 className="text-4xl font-bold text-white">Skills</h2>
-        <p className="text-gray-300 mt-2">Technologies I work with regularly</p>
+        <p className="text-gray-300 mt-2">Coaching, training, and music</p>
       </header>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
+      <div className="flex flex-wrap justify-center gap-4">
         {skills.map((skill) => (
-          <div
-            key={skill.name}
-            className="flex flex-col items-center bg-white/10 rounded-lg p-4 shadow-md hover:bg-white/20 transition"
+          <span
+            key={skill}
+            className="bg-white/10 rounded-full px-5 py-2 text-gray-200 text-lg font-semibold shadow-md hover:bg-white/20 transition"
           >
-            <Image
-              src={skill.icon}
-              alt={skill.name}
-              width={48}
-              height={48}
-              className="w-12 h-12 mb-3 object-contain"
-            />
-            <span className="text-gray-200 text-lg font-semibold">
-              {skill.name}
-            </span>
-          </div>
+            {skill}
+          </span>
         ))}
       </div>
     </section>
