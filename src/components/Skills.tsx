@@ -1,51 +1,68 @@
-import Image from "next/image";
+'use client'
 
-const skills = [
-  { name: "JavaScript", icon: "/javascript.png" },
-  { name: "TypeScript", icon: "/typescript.svg.png" },
-  { name: "React", icon: "/react.svg.png" },
-  { name: "Next.js", icon: "/nextjs.svg" },
-  { name: "Redux", icon: "/redux.svg" },
-  { name: "Node.js", icon: "/nodejs.svg.png" },
-  { name: "Express", icon: "/express.png" },
-  { name: "Python", icon: "/python.svg.png" },
-  { name: "Django", icon: "/django.svg.png" },
-  { name: "Flask", icon: "/flask.png" },
-  { name: "PostgreSQL", icon: "/postgresql.png" },
-  { name: "SQLite3", icon: "/sqlite3.svg.png" },
-  { name: "Supabase", icon: "/supabase.png" },
-  { name: "Tailwind CSS", icon: "/tailwind.svg.png" },
-  { name: "AWS", icon: "/aws.png" },
-  { name: "Docker", icon: "/docker.svg" },
-];
+import Image from 'next/image'
+import { useEffect, useRef, useState } from 'react'
+import type { SkillCategory } from '@/lib/sanity/types'
 
-export default function Skills() {
+interface Props {
+  skillCategories: SkillCategory[]
+}
+
+export default function Skills({ skillCategories }: Props) {
+  const [isVisible, setIsVisible] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true)
+      },
+      { threshold: 0.1 },
+    )
+    if (sectionRef.current) observer.observe(sectionRef.current)
+    return () => observer.disconnect()
+  }, [])
+
   return (
-    <section id="skills" className="main mb-12">
-      <header className="mb-6 text-center">
-        <h2 className="text-4xl font-bold text-white">Skills</h2>
-        <p className="text-gray-300 mt-2">Technologies I work with regularly</p>
-      </header>
+    <section id="skills" ref={sectionRef}>
+      <div
+        className={`transition-all duration-1000 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+        }`}
+      >
+        <p className="section-subtitle mb-3">Skills</p>
+        <h2 className="text-3xl font-bold mb-10">Technologies I work with</h2>
 
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-8">
-        {skills.map((skill) => (
-          <div
-            key={skill.name}
-            className="flex flex-col items-center bg-white/10 rounded-lg p-4 shadow-md hover:bg-white/20 transition"
-          >
-            <Image
-              src={skill.icon}
-              alt={skill.name}
-              width={48}
-              height={48}
-              className="w-12 h-12 mb-3 object-contain"
-            />
-            <span className="text-gray-200 text-lg font-semibold">
-              {skill.name}
-            </span>
-          </div>
-        ))}
+        <div className="space-y-10">
+          {skillCategories.map((category) => (
+            <div key={category.title}>
+              <h3 className="text-sm font-semibold text-[hsl(var(--muted-foreground))] uppercase tracking-wider mb-4">
+                {category.title}
+              </h3>
+              <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3">
+                {category.skills.map((skill) => (
+                  <div
+                    key={skill._id}
+                    className="card flex flex-col items-center gap-2 p-4 !rounded-xl hover:!shadow-md"
+                  >
+                    <div className="relative w-8 h-8">
+                      <Image
+                        src={`/${skill.icon}`}
+                        alt={skill.name}
+                        fill
+                        className="object-contain"
+                      />
+                    </div>
+                    <span className="text-xs font-medium text-[hsl(var(--muted-foreground))]">
+                      {skill.name}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </section>
-  );
+  )
 }

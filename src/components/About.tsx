@@ -1,64 +1,91 @@
+"use client";
+
 import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
 
 export default function About() {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setIsVisible(true);
+      },
+      { threshold: 0.1 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section id="intro" className="main mb-12">
-      <div className="flex flex-col md:flex-row items-center md:items-start gap-10">
-        {/* Text content */}
-        <div className="flex-1 max-w-2xl text-gray-300 leading-relaxed">
-          <header className="mb-6">
-            <h2 className="text-4xl font-bold text-white">About Me</h2>
-          </header>
+    <section id="about" ref={sectionRef}>
+      <div
+        className={`transition-all duration-1000 ${
+          isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+        }`}
+      >
+        <div className="grid md:grid-cols-5 gap-10 items-start">
+          <div className="md:col-span-3 space-y-5 text-[hsl(var(--muted-foreground))] leading-relaxed">
+            <p className="section-subtitle">About</p>
+            <h2 className="text-3xl font-bold text-[hsl(var(--foreground))]">
+              A bit about me
+            </h2>
+            <p>
+              I&apos;m a fullstack software engineer with over three years of
+              experience building scalable, user-friendly web applications. I
+              specialize in React, Next.js, Node, and TypeScript, and enjoy
+              working across the entire stack.
+            </p>
+            <p>
+              Before software, I pursued a deep passion for music as a classical
+              guitarist. I hold both a Bachelor&apos;s and a Master&apos;s
+              degree in Classical Guitar Performance.
+            </p>
+            <p>
+              My background in music fuels my attention to detail and creativity,
+              which I bring into every project. Over the years, I&apos;ve honed
+              my skills with technologies like React/Redux, Express, Flask,
+              Sequelize, and SQLAlchemy, always eager to learn and solve
+              challenging problems.
+            </p>
+            <p>
+              I&apos;ve worked in fast-paced startup environments where I led
+              architecture discussions, developed modular UI components, and
+              built secure, scalable backend services.
+            </p>
 
-          <p className="mb-4">
-            I&apos;m a fullstack software engineer with over three years of
-            experience building scalable, user-friendly web applications. I
-            specialize in React, Next.js, Node, and TypeScript, and enjoy
-            working across the entire stack — from crafting intuitive frontends
-            to building robust serverless APIs on AWS and Azure.
-          </p>
+            <div className="flex flex-wrap gap-3 pt-2">
+              <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" className="btn-primary text-sm">
+                Download Resume
+              </a>
+              <a href="#contact" className="btn-secondary text-sm">
+                Get in Touch
+              </a>
+            </div>
+          </div>
 
-          <p className="mb-4">
-            Before diving into software development, I pursued a deep passion
-            for music as a classical guitarist. I hold both a Bachelor&apos;s
-            and a Master&apos;s degree in Classical Guitar Performance and have
-            been honored with several awards and certifications along the way.
-          </p>
-
-          <p className="mb-4">
-            My background in music fuels my attention to detail and creativity,
-            which I bring into every project. Over the years, I’ve honed my
-            skills with technologies like React/Redux, Express, Flask,
-            Sequelize, and SQLAlchemy, always eager to learn and solve
-            challenging problems.
-          </p>
-
-          <p className="mb-4">
-            I&apos;ve worked in fast-paced startup environments where I led
-            architecture discussions, developed modular UI components, and built
-            secure, scalable backend services. I thrive collaborating with
-            cross-functional teams and delivering polished products that users
-            love.
-          </p>
-
-          <a
-            href="https://sungmin-portfolio-site.s3.us-west-1.amazonaws.com/Lee_Sungmin_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-block px-6 py-3 bg-yellow-400 text-black font-semibold rounded-lg shadow-md hover:bg-yellow-500 transition"
-          >
-            Download Resume
-          </a>
-        </div>
-        <div className="flex-1 max-w-sm">
-          <Image
-            src="/about.png"
-            alt="Sungmin Lee"
-            width={400}
-            height={500}
-            className="rounded-xl shadow-lg object-cover w-full"
-            priority
-          />
+          <div className="md:col-span-2">
+            <div className="relative aspect-[4/5] rounded-2xl overflow-hidden shadow-lg">
+              <Image
+                src="/about.png"
+                alt="Sungmin Lee"
+                fill
+                className="object-cover"
+                priority
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3 mt-4">
+              <div className="card p-4 text-center !shadow-none">
+                <div className="text-2xl font-bold text-[hsl(var(--primary))]">3+</div>
+                <div className="text-xs text-[hsl(var(--muted-foreground))]">Years Experience</div>
+              </div>
+              <div className="card p-4 text-center !shadow-none">
+                <div className="text-2xl font-bold text-[hsl(var(--primary))]">10+</div>
+                <div className="text-xs text-[hsl(var(--muted-foreground))]">Projects Completed</div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
