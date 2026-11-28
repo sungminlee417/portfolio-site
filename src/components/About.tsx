@@ -40,14 +40,27 @@ export default function About() {
             websites on the side, mostly for luthiers and guitarists.
           </p>
         </div>
-        <div className="flex-1 max-w-sm">
+        <div className="flex-1 max-w-sm flex flex-col gap-6">
+          <figure>
+            <Image
+              src="/stage-texas-state-naturals.jpg"
+              alt="Sungmin Lee on stage at the NPC Texas State Naturals"
+              width={400}
+              height={600}
+              className="rounded-xl shadow-lg object-cover w-full"
+              priority
+            />
+            <figcaption className="text-center text-sm text-white/60 mt-2">
+              NPC Texas State Naturals, November 2026 — 5th place,
+              Men&apos;s Physique Novice
+            </figcaption>
+          </figure>
           <Image
             src="/about.png"
             alt="Sungmin Lee"
             width={400}
             height={500}
             className="rounded-xl shadow-lg object-cover w-full"
-            priority
           />
         </div>
       </div>
