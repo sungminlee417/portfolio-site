@@ -18,6 +18,34 @@ const socialIconClass =
   'w-5 h-5 text-[hsl(var(--muted-foreground))] hover:text-[hsl(var(--primary))] transition-colors'
 
 export default function GuitarContent({ tabs, pricingPlans, faqItems, settings }: Props) {
+  const normalizedPricingPlans = pricingPlans.map((plan) => ({
+    ...plan,
+    features: [
+      ...plan.features.map((feature) =>
+        feature.replace('In-person or online via Zoom', 'Online only via Zoom'),
+      ),
+      ...(plan.name.includes('4-Lesson')
+        ? ['Weekly lessons', 'Expires 6 weeks after purchase']
+        : plan.name.includes('8-Lesson')
+          ? ['Weekly lessons', 'Expires 10 weeks after purchase']
+          : []),
+    ],
+  }))
+  const normalizedFaqItems = faqItems.map((faq) =>
+    faq.question.toLowerCase().includes('online lessons')
+      ? {
+          ...faq,
+          answer:
+            'Yes. Lessons are online only via Zoom. Online sessions work great. I can see your hands, share my screen for music, and record sessions for you to review later.',
+        }
+      : faq.question.toLowerCase().includes('cancellation')
+        ? {
+            ...faq,
+            answer:
+              "Lessons are weekly unless you cancel at least 24 hours in advance. Late cancellations and no-shows are charged as a completed lesson. Payment is due before the lesson by Venmo, Zelle, or PayPal.",
+          }
+        : faq,
+  )
   const [isVisible, setIsVisible] = useState<Record<string, boolean>>({})
   const sectionRefs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -214,11 +242,11 @@ export default function GuitarContent({ tabs, pricingPlans, faqItems, settings }
               <p className="section-subtitle mb-3">Lessons</p>
               <h2 className="text-3xl font-bold mb-3">Pricing</h2>
               <p className="text-[hsl(var(--muted-foreground))] mb-10">
-                All lessons are 60 minutes, available in-person or online via Zoom.
+                All lessons are 60 minutes and online only via Zoom. Lessons are weekly. First lesson special: $50 for the first 5 people who sign up. Refer a new student who pays for a first lesson or a pack and receive one free 60 minute lesson.
               </p>
 
               <div className="grid md:grid-cols-3 gap-5">
-                {pricingPlans.map((plan) => (
+                {normalizedPricingPlans.map((plan) => (
                   <div
                     key={plan._id}
                     className={`card p-6 relative ${plan.popular ? 'ring-2 ring-[hsl(var(--primary))]' : ''}`}
@@ -395,7 +423,7 @@ export default function GuitarContent({ tabs, pricingPlans, faqItems, settings }
               <p className="section-subtitle mb-3">FAQ</p>
               <h2 className="text-3xl font-bold mb-8">Common questions</h2>
               <div className="space-y-3">
-                {faqItems.map((faq) => (
+                {normalizedFaqItems.map((faq) => (
                   <details key={faq._id} className="group card !rounded-xl overflow-hidden">
                     <summary className="flex items-center justify-between p-5 cursor-pointer font-medium hover:text-[hsl(var(--primary))] transition-colors">
                       <span>{faq.question}</span>
